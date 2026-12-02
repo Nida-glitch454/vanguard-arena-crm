@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vanguard Arena — Offline Mobile CRM</title>
+  <style>
+    :root {
+      --bg: #121316;
+      --surface: #181a1f;
+      --surface-2: #20232a;
+      --border: #2b2f38;
+      --text: #f4f4f6;
+      --muted: #9aa0ac;
+      --maroon: #7d1d29;
+      --maroon-hover: #942533;
+      --rose: #d96b78;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: #141519;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+    .nav { display: flex; gap: 8px; }
+    button, .btn {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    button.primary {
+      background: var(--maroon);
+      border-color: var(--maroon);
+      color: #fff;
+    }
+    button.primary:hover { background: var(--maroon-hover); }
+    button.active { border-color: var(--rose); color: var(--rose); }
+    main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
+    .grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 860px) {
+      .grid-2 { grid-template-columns: 1.3fr 1fr; align-items: start; }
+      .games-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .game-card {
+      text-align: left;
+      width: 100%;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color .15s;
+    }
+    .game-card.selected {
+      border-color: var(--maroon-hover);
+      background: #1e171a;
+    }
+    .muted { color: var(--muted); font-size: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, monospace; }
+    .field { margin-top: 12px; }
+    label { display: block; font-size: 12px; color: #d1d5df; margin-bottom: 6px; font-weight: 500; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 14px;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .status {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .status-Pending { color: #fbbf24; border-color: rgba(245,158,11,.35); background: rgba(245,158,11,.1); }
+    .status-Approved { color: #4ade80; border-color: rgba(34,197,94,.35); background: rgba(34,197,94,.1); }
+    .status-Rejected { color: #f87171; border-color: rgba(239,68,68,.35); background: rgba(239,68,68,.1); }
+    .alert {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      border: 1px solid rgba(239,68,68,.35);
+      background: rgba(239,68,68,.1);
+      color: #fecaca;
+    }
+    .hidden { display: none !important; }
+    img.preview { max-width: 100%; max-height: 220px; border-radius: 8px; border: 1px solid var(--border); margin-top: 8px; }
+    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (min-width: 640px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+  </style>
+<script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
+<body>
+  <header>
+    <div class="brand">Vanguard Arena</div>
+    <div class="nav">
+      <button type="button" id="nav-public" class="active">Registration</button>
+      <button type="button" id="nav-admin">Admin Portal</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-public" class="grid grid-2">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card">
+          <h2 style="margin:0 0 4px;">01. Select Your Game</h2>
+          <p class="muted" style="margin:0 0 12px;">Tap a game to view full details and fee.</p>
+          <div id="games-list" class="grid games-grid"></div>
+          <div id="game-details" style="margin-top:14px;border-top:1px solid var(--border);padding-top:14px;"></div>
+        </div>
+
+        <form id="reg-form" class="card">
+          <h2 style="margin:0 0 4px;">02. Player Details</h2>
+          <div class="field"><label for="fn">First Name</label><input id="fn" required maxlength="60" /></div>
+          <div class="field"><label for="ln">Last Name</label><input id="ln" required maxlength="60" /></div>
+          <div class="field"><label for="ph">Number (Phone)</label><input id="ph" type="tel" required /></div>
+          <div class="field"><label for="wa">Active WhatsApp Number</label><input id="wa" type="tel" required /></div>
+          <div id="pub-error" class="alert hidden"></div>
+          <div style="margin-top:16px;">
+            <button type="submit" class="primary" style="width:100%;padding:12px;">Submit Registration</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 4px;">03. Payment & Screenshot</h2>
+        <p class="muted" style="margin:0 0 12px;">Send the registration fee and upload proof (JPG, PNG, WEBP).</p>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;">
+          <div class="muted">Provider</div>
+          <div id="pay-provider" style="font-weight:600;margin-bottom:8px;"></div>
+          <div class="muted">Account Holder</div>
+          <div id="pay-holder" style="font-weight:600;margin-bottom:8px;"></div>
+          <div class="muted">Official Account Number</div>
+          <div class="row" style="margin-bottom:8px;">
+            <span id="pay-account" class="mono" style="font-weight:700;"></span>
+            <button type="button" id="copy-acc">Copy</button>
+          </div>
+          <div class="muted" id="pay-instr"></div>
+        </div>
+
+        <div class="field">
+          <label for="shot">Payment Screenshot (JPG, PNG, WEBP · Max 5 MB)</label>
+          <input id="shot" type="file" accept="image/jpeg,image/png,image/webp" />
+          <img id="shot-preview" class="preview hidden" alt="Payment screenshot preview" />
+        </div>
+        <div id="pub-receipt" class="hidden" style="margin-top:16px;border-top:1px solid var(--border);padding-top:14px;"></div>
+      </div>
+    </section>
+
+    <section id="view-admin" class="hidden">
+      <div id="admin-gate" class="card" style="max-width:420px;margin:24px auto;">
+        <h2 id="gate-title" style="margin:0 0 6px;">Admin Portal</h2>
+        <p id="gate-desc" class="muted" style="margin:0 0 12px;"></p>
+        <form id="gate-form">
+          <div class="field"><label for="gate-pass">Admin Password</label><input id="gate-pass" type="password" required minlength="6" /></div>
+          <div id="gate-err" class="alert hidden"></div>
+          <button type="submit" class="primary" style="width:100%;margin-top:14px;">Continue</button>
+        </form>
+      </div>
+
+      <div id="admin-panel" class="hidden">
+        <div class="row" style="margin-bottom:14px;">
+          <h2 style="margin:0;">Registrations CRM</h2>
+          <div class="row">
+            <button type="button" id="btn-csv" class="primary">Export CSV</button>
+            <button type="button" id="btn-logout">Sign Out</button>
+          </div>
+        </div>
+        <div class="kpis" id="admin-kpis"></div>
+        <div class="card" style="margin-bottom:14px;">
+          <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+            <input id="adm-search" placeholder="Search name, phone, ref..." />
+            <select id="adm-status">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+            <select id="adm-game"><option value="">All Games</option></select>
+          </div>
+        </div>
+        <div id="adm-list" class="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const GAMES = [{"id":1,"slug":"fruits-game","name":"Fruits Game","category":"Arcade & Speed","format":"Individual Timed Rounds","schedule":"Dec 18, 2026 · 16:00 UTC","description":"Fast-paced fruit sorting, matching, and target challenge across three timed elimination rounds. Highest cumulative accuracy and speed scores advance to the final showcase.","fee":10,"currency":"USD","max_players":100},{"id":2,"slug":"cardboard-game","name":"Cardboard Game","category":"Tabletop Strategy","format":"Tabletop Knockout · 4-Player Pods","schedule":"Dec 20, 2026 · 17:00 UTC","description":"Tactical tabletop cardboard board & tile strategy tournament. Players compete in seeded 4-player pods with official round timers and referee scoring.","fee":15,"currency":"USD","max_players":64},{"id":3,"slug":"puzzles-game","name":"Puzzles Game","category":"Logic & Brainteaser","format":"Solo Time Trial · 3 Stages","schedule":"Dec 22, 2026 · 15:00 UTC","description":"Multi-stage spatial, pattern, and mechanical puzzle competition. Participants race the clock across three escalating difficulty stages with verified finish times.","fee":12,"currency":"USD","max_players":128},{"id":4,"slug":"running-game","name":"Running Game","category":"Track & Endurance","format":"Heat Qualifiers & Final Sprint","schedule":"Dec 24, 2026 · 09:00 UTC","description":"Competitive track & obstacle sprint event featuring timed qualification heats and a championship final. Check-in instructions and heat assignments are sent via WhatsApp.","fee":20,"currency":"USD","max_players":150}];
+      const PAY = {"payment_provider":"Vanguard Treasury Bank · Direct Transfer","payment_account_number":"VA-4092-8810-3349","payment_account_holder":"Vanguard Arena Events LLC","payment_instructions":"Send the exact registration fee for your chosen tournament to the official account above. Capture a clear screenshot showing the transaction reference, amount, and date, then upload it before submitting."};
+      const STORAGE_REGS = 'vanguard_mobile_regs_v1';
+      const STORAGE_ADMIN_HASH = 'vanguard_mobile_admin_hash_v1';
+
+      let selectedGameId = GAMES[0] ? GAMES[0].id : null;
+      let screenshotDataUrl = '';
+      let adminUnlocked = false;
+
+      const $ = (id) => document.getElementById(id);
+      const normPhone = (s) => String(s || '').replace(/\D/g, '');
+
+      function loadRegs() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_REGS) || '[]'); }
+        catch { return []; }
+      }
+      function saveRegs(list) {
+        localStorage.setItem(STORAGE_REGS, JSON.stringify(list));
+      }
+
+      async function copyText(text, btn, idleLabel) {
+        let copied = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          } catch {}
+        }
+        if (!copied) {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, ta.value.length);
+            copied = document.execCommand('copy');
+            document.body.removeChild(ta);
+          } catch {}
+        }
+        if (copied && btn) {
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = idleLabel || 'Copy'; }, 1500);
+        }
+      }
+
+      async function sha256Hex(str) {
+        if (window.crypto && crypto.subtle) {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+        return btoa(str);
+      }
+
+      function renderGames() {
+        const list = $('games-list');
+        list.textContent = '';
+        GAMES.forEach((g) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'game-card' + (g.id === selectedGameId ? ' selected' : '');
+          const top = document.createElement('div');
+          top.className = 'row';
+          const title = document.createElement('strong');
+          title.textContent = g.name;
+          const fee = document.createElement('span');
+          fee.className = 'mono';
+          fee.textContent = '$' + g.fee;
+          top.append(title, fee);
+          const meta = document.createElement('div');
+          meta.className = 'muted';
+          meta.textContent = g.category + ' · ' + g.format;
+          btn.append(top, meta);
+          btn.onclick = () => { selectedGameId = g.id; renderGames(); };
+          list.appendChild(btn);
+        });
+
+        const sel = GAMES.find((g) => g.id === selectedGameId);
+        const det = $('game-details');
+        det.textContent = '';
+        if (sel) {
+          const h = document.createElement('strong');
+          h.textContent = sel.name + ' — $' + sel.fee + ' ' + sel.currency;
+          const p = document.createElement('p');
+          p.className = 'muted';
+          p.style.margin = '6px 0 0';
+          p.textContent = sel.description + ' (' + sel.schedule + ')';
+          det.append(h, p);
+        }
+      }
+
+      $('pay-provider').textContent = PAY.payment_provider;
+      $('pay-holder').textContent = PAY.payment_account_holder;
+      $('pay-account').textContent = PAY.payment_account_number;
+      $('pay-instr').textContent = PAY.payment_instructions;
+      $('copy-acc').onclick = () => {
+        copyText(PAY.payment_account_number, $('copy-acc'), 'Copy');
+      };
+
+      $('shot').onchange = (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type) || f.size > 5 * 1024 * 1024) {
+          $('pub-error').textContent = 'Upload a JPG, PNG, or WEBP image under 5 MB.';
+          $('pub-error').classList.remove('hidden');
+          return;
+        }
+        $('pub-error').classList.add('hidden');
+        const reader = new FileReader();
+        reader.onload = () => {
+          screenshotDataUrl = String(reader.result || '');
+          $('shot-preview').src = screenshotDataUrl;
+          $('shot-preview').classList.remove('hidden');
+        };
+        reader.readAsDataURL(f);
+      };
+
+      $('reg-form').onsubmit = (e) => {
+        e.preventDefault();
+        $('pub-error').classList.add('hidden');
+        const fn = $('fn').value.trim();
+        const ln = $('ln').value.trim();
+        const ph = $('ph').value.trim();
+        const wa = $('wa').value.trim();
+        const game = GAMES.find((g) => g.id === selectedGameId);
+        if (!fn || !ln || normPhone(ph).length < 7 || normPhone(wa).length < 7 || !game || !screenshotDataUrl) {
+          $('pub-error').textContent = 'Fill all fields, select a game, and upload a payment screenshot.';
+          $('pub-error').classList.remove('hidden');
+          return;
+        }
+        const regs = loadRegs();
+        const nPh = normPhone(ph);
+        const nWa = normPhone(wa);
+        const dup = regs.find((r) =>
+          r.game_id === game.id && r.status !== 'Rejected' &&
+          (normPhone(r.phone) === nPh || normPhone(r.whatsapp) === nPh || normPhone(r.phone) === nWa || normPhone(r.whatsapp) === nWa)
+        );
+        if (dup) {
+          $('pub-error').textContent = 'Duplicate registration (' + dup.ref + ') already exists for this number and game.';
+          $('pub-error').classList.remove('hidden');
+          return;
+        }
+        const ref = 'VA-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+        const entry = {
+          id: Date.now(),
+          ref,
+          first_name: fn,
+          last_name: ln,
+          phone: ph,
+          whatsapp: wa,
+          game_id: game.id,
+          game_name: game.name,
+          fee: game.fee,
+          status: 'Pending',
+          screenshot: screenshotDataUrl,
+          created_at: new Date().toISOString()
+        };
+        regs.unshift(entry);
+        saveRegs(regs);
+        $('reg-form').reset();
+        screenshotDataUrl = '';
+        $('shot-preview').classList.add('hidden');
+        const box = $('pub-receipt');
+        box.classList.remove('hidden');
+        box.textContent = '';
+        const row = document.createElement('div');
+        row.className = 'row';
+        const msg = document.createElement('strong');
+        msg.textContent = 'Submitted! Reference: ' + ref + ' (Status: Pending)';
+        const copyRefBtn = document.createElement('button');
+        copyRefBtn.type = 'button';
+        copyRefBtn.textContent = 'Copy Code';
+        copyRefBtn.onclick = () => copyText(ref, copyRefBtn, 'Copy Code');
+        row.append(msg, copyRefBtn);
+        box.appendChild(row);
+      };
+
+      function showView(view) {
+        const isPub = view === 'public';
+        $('view-public').classList.toggle('hidden', !isPub);
+        $('view-admin').classList.toggle('hidden', isPub);
+        $('nav-public').classList.toggle('active', isPub);
+        $('nav-admin').classList.toggle('active', !isPub);
+        if (!isPub) renderAdminGate();
+      }
+      $('nav-public').onclick = () => showView('public');
+      $('nav-admin').onclick = () => showView('admin');
+
+      function renderAdminGate() {
+        const hasHash = Boolean(localStorage.getItem(STORAGE_ADMIN_HASH));
+        $('gate-title').textContent = hasHash ? 'Admin Sign In' : 'Set Admin Password';
+        $('gate-desc').textContent = hasHash ? 'Enter your admin password.' : 'First launch: create an admin password (min 6 chars).';
+        $('admin-gate').classList.toggle('hidden', adminUnlocked);
+        $('admin-panel').classList.toggle('hidden', !adminUnlocked);
+        if (adminUnlocked) renderAdminList();
+      }
+
+      $('gate-form').onsubmit = async (e) => {
+        e.preventDefault();
+        $('gate-err').classList.add('hidden');
+        const pass = $('gate-pass').value;
+        const hash = await sha256Hex(pass);
+        const existing = localStorage.getItem(STORAGE_ADMIN_HASH);
+        if (!existing) {
+          localStorage.setItem(STORAGE_ADMIN_HASH, hash);
+          adminUnlocked = true;
+          renderAdminGate();
+        } else if (existing === hash) {
+          adminUnlocked = true;
+          renderAdminGate();
+        } else {
+          $('gate-err').textContent = 'Invalid admin password.';
+          $('gate-err').classList.remove('hidden');
+        }
+      };
+
+      $('btn-logout').onclick = () => {
+        adminUnlocked = false;
+        $('gate-pass').value = '';
+        renderAdminGate();
+      };
+
+      GAMES.forEach((g) => {
+        const opt = document.createElement('option');
+        opt.value = String(g.id);
+        opt.textContent = g.name;
+        $('adm-game').appendChild(opt);
+      });
+
+      function renderAdminList() {
+        const all = loadRegs();
+        const q = $('adm-search').value.trim().toLowerCase();
+        const st = $('adm-status').value;
+        const gm = $('adm-game').value;
+        const filtered = all.filter((r) => {
+          if (st !== 'All' && r.status !== st) return false;
+          if (gm && String(r.game_id) !== gm) return false;
+          if (q) {
+            const hay = (r.first_name + ' ' + r.last_name + ' ' + r.phone + ' ' + r.whatsapp + ' ' + r.ref).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const kpis = $('admin-kpis');
+        kpis.textContent = '';
+        const pending = all.filter((r) => r.status === 'Pending').length;
+        const approved = all.filter((r) => r.status === 'Approved').length;
+        const rev = all.filter((r) => r.status === 'Approved').reduce((s, r) => s + Number(r.fee || 0), 0);
+        [['Total', all.length], ['Pending', pending], ['Approved', approved], ['Revenue', '$' + rev]].forEach(([label, val]) => {
+          const c = document.createElement('div');
+          c.className = 'card';
+          const l = document.createElement('div');
+          l.className = 'muted';
+          l.textContent = String(label);
+          const v = document.createElement('div');
+          v.className = 'mono';
+          v.style.fontSize = '20px';
+          v.style.fontWeight = '700';
+          v.textContent = String(val);
+          c.append(l, v);
+          kpis.appendChild(c);
+        });
+
+        const box = $('adm-list');
+        box.textContent = '';
+        if (filtered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'card muted';
+          empty.textContent = 'No registrations found.';
+          box.appendChild(empty);
+          return;
+        }
+        filtered.forEach((r) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          const top = document.createElement('div');
+          top.className = 'row';
+          const info = document.createElement('div');
+          const nameEl = document.createElement('strong');
+          nameEl.textContent = r.first_name + ' ' + r.last_name + ' (' + r.ref + ')';
+          const sub = document.createElement('div');
+          sub.className = 'muted mono';
+          sub.textContent = r.game_name + ' · $' + r.fee + ' · Ph: ' + r.phone + ' · WA: ' + r.whatsapp;
+          info.append(nameEl, sub);
+          const badge = document.createElement('span');
+          badge.className = 'status status-' + r.status;
+          badge.textContent = r.status;
+          top.append(info, badge);
+          card.appendChild(top);
+
+          if (r.screenshot) {
+            const img = document.createElement('img');
+            img.src = r.screenshot;
+            img.className = 'preview';
+            img.alt = 'Screenshot for ' + r.ref;
+            card.appendChild(img);
+          }
+
+          const actions = document.createElement('div');
+          actions.className = 'row';
+          actions.style.marginTop = '12px';
+          ['Approved', 'Rejected', 'Pending'].forEach((nextStatus) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = nextStatus === 'Approved' ? 'Approve' : nextStatus === 'Rejected' ? 'Reject' : 'Pending';
+            b.onclick = () => {
+              const cur = loadRegs();
+              const item = cur.find((x) => x.id === r.id);
+              if (item) item.status = nextStatus;
+              saveRegs(cur);
+              renderAdminList();
+            };
+            actions.appendChild(b);
+          });
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.textContent = 'Copy Code';
+          copyBtn.onclick = () => copyText(r.ref, copyBtn, 'Copy Code');
+          actions.appendChild(copyBtn);
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.textContent = 'Delete';
+          del.onclick = () => {
+            saveRegs(loadRegs().filter((x) => x.id !== r.id));
+            renderAdminList();
+          };
+          actions.appendChild(del);
+          card.appendChild(actions);
+          box.appendChild(card);
+        });
+      }
+
+      $('adm-search').oninput = renderAdminList;
+      $('adm-status').onchange = renderAdminList;
+      $('adm-game').onchange = renderAdminList;
+
+      $('btn-csv').onclick = () => {
+        const esc = (v) => {
+          let s = String(v == null ? '' : v);
+          if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+          return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+        };
+        const rows = loadRegs();
+        const header = ['Reference', 'First Name', 'Last Name', 'Phone', 'WhatsApp', 'Game', 'Fee', 'Status', 'Created'];
+        const csv = [header.map(esc).join(',')].concat(
+          rows.map((r) => [r.ref, r.first_name, r.last_name, r.phone, r.whatsapp, r.game_name, r.fee, r.status, r.created_at].map(esc).join(','))
+        ).join('\r\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+        a.download = 'vanguard-mobile-registrations.csv';
+        a.click();
+      };
+
+      renderGames();
+    })();
+  </script>
+</body>
+</html>
