@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vanguard Arena</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#131316;--p:#1c1c21;--p2:#25252b;--ln:#34343c;--tx:#ededf1;--mu:#9b9ba8;--m:#8c1c2e;--m2:#b3263c;--ok:#3fb27f;--wa:#e0a630;--bd:#e5484d;
+--hd:'Rajdhani','Segoe UI',sans-serif;--bf:'Inter',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 400px at 85% -5%,#3a1620 0,transparent 70%),var(--bg);color:var(--tx);font:15px/1.5 var(--bf);min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(19,19,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.bar{max-width:1120px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:700 24px var(--hd);letter-spacing:.5px}
+.brand i{width:34px;height:34px;border-radius:9px;background:linear-gradient(145deg,var(--m2),var(--m));display:grid;place-items:center;font-style:normal;font-size:17px}
+nav{display:flex;gap:4px;background:var(--p);padding:4px;border-radius:12px;border:1px solid var(--ln)}
+nav button{background:none;border:0;padding:8px 14px;border-radius:9px;cursor:pointer;color:var(--mu);font-weight:500;font-size:14px}
+nav button.on{background:var(--m);color:#fff}
+main{max-width:1120px;margin:auto;padding:26px 18px 60px}
+h1{font:700 clamp(30px,6vw,46px)/1.05 var(--hd);margin:0 0 8px}h2{font:700 22px var(--hd);margin:0 0 4px}
+.sub{color:var(--mu);margin:0 0 22px;max-width:560px}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+.card{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:20px;margin-bottom:18px}
+.step{display:flex;gap:12px;align-items:center;margin-bottom:16px}.step b{width:30px;height:30px;border-radius:50%;background:var(--m);display:grid;place-items:center;font:700 15px var(--hd)}
+.step p{margin:0;color:var(--mu);font-size:13px}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.g{background:var(--p2);border:1.5px solid var(--ln);border-radius:14px;padding:16px;text-align:left;cursor:pointer;transition:.18s}
+.g:hover{border-color:#5a5a66;transform:translateY(-2px)}.g.on{border-color:var(--m2);background:linear-gradient(160deg,#3a1822,var(--p2));box-shadow:0 0 0 3px rgba(179,38,60,.18)}
+.g .t{display:flex;justify-content:space-between;align-items:center;font-size:30px}.g .pr{font:700 22px var(--hd);color:#fff;background:var(--m);padding:0 10px;border-radius:8px}
+.g h3{font:700 19px var(--hd);margin:10px 0 2px}.g p{margin:0;color:var(--mu);font-size:13px}
+.det{margin-top:14px;border:1px dashed #6b2a37;border-radius:12px;padding:14px;background:rgba(140,28,46,.1)}
+.det dl{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0 0}.det dt{color:var(--mu);font-size:12px}.det dd{margin:0;font-weight:600}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-size:13px;color:var(--mu);margin-bottom:5px}
+input[type=text],input[type=tel],input[type=email],input[type=password],select{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:11px 13px;outline:0}
+input:focus,select:focus,button:focus-visible{border-color:var(--m2);box-shadow:0 0 0 3px rgba(179,38,60,.25);outline:0}
+.er{color:var(--bd);font-size:12px;margin-top:4px;min-height:0}
+.pay{background:var(--p2);border-radius:12px;padding:14px;margin-bottom:14px}.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--ln);font-size:14px}.row:last-child{border:0}.row span{color:var(--mu)}
+.acc{display:flex;align-items:center;gap:8px;font:700 20px var(--hd);letter-spacing:1px}
+.btn{border:0;border-radius:10px;padding:11px 18px;cursor:pointer;font-weight:600;background:linear-gradient(145deg,var(--m2),var(--m));color:#fff;transition:.15s}.btn:hover{filter:brightness(1.12)}
+.btn.s{background:var(--p2);border:1px solid var(--ln)}.btn.sm{padding:6px 12px;font-size:13px}.btn.ok{background:var(--ok)}.btn.bd{background:transparent;border:1px solid var(--bd);color:var(--bd)}
+.big{width:100%;padding:15px;font:700 18px var(--hd);letter-spacing:.5px}
+ol{margin:0 0 14px;padding-left:20px;color:var(--mu);font-size:14px}ol li{margin-bottom:4px}
+.drop{border:2px dashed var(--ln);border-radius:12px;padding:22px;text-align:center;cursor:pointer;color:var(--mu);transition:.15s}.drop:hover,.drop.dg{border-color:var(--m2);background:rgba(140,28,46,.08)}
+.drop img{max-width:100%;max-height:220px;border-radius:8px}
+.sum{position:sticky;top:calc(80px + env(safe-area-inset-top,0px))}.sum .big-n{font:700 42px var(--hd)}
+.ok-box{text-align:center;padding:40px 20px}.ok-box .ck{width:72px;height:72px;border-radius:50%;background:rgba(63,178,127,.15);color:var(--ok);display:grid;place-items:center;font-size:36px;margin:0 auto 14px}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:16px;border-left:4px solid var(--c,var(--m2))}
+.stat small{color:var(--mu)}.stat b{display:block;font:700 34px/1.1 var(--hd)}
+.tb{display:grid;grid-template-columns:1fr 150px 150px;gap:10px;margin-bottom:14px}
+.tr{display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr .9fr 150px;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--ln);font-size:14px}
+.tr.h{color:var(--mu);font-size:12px;background:var(--p2);border-radius:10px 10px 0 0}.tr small{display:block;color:var(--mu)}
+.bg{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.acts{display:flex;gap:6px}
+.login{max-width:400px;margin:40px auto}.hint{background:var(--p2);border-radius:10px;padding:10px;font-size:12px;color:var(--mu);margin-top:14px}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:grid;place-items:center;padding:16px}.md>div{background:var(--p);border:1px solid var(--ln);border-radius:16px;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:20px}
+.md img{width:100%;max-height:360px;object-fit:contain;background:#000;border-radius:10px;margin-bottom:12px}
+.tos{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ok);color:#06180f;padding:10px 18px;border-radius:99px;font-weight:600;z-index:60}
+.hide{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.sum{position:static}.st{grid-template-columns:repeat(2,1fr)}
+.tr.h{display:none}.tr{grid-template-columns:1fr 1fr;background:var(--p);border:1px solid var(--ln);border-radius:12px;margin-bottom:10px}.tb{grid-template-columns:1fr 1fr}.tb input{grid-column:1/-1}}
+@media(max-width:520px){.games,.f2{grid-template-columns:1fr}.brand span{font-size:20px}nav button{padding:8px 10px}}
+</style></head><body>
+<header><div class="bar"><div class="brand"><i>⚔</i><span>Vanguard Arena</span></div>
+<nav><button data-go="register">Registration</button><button data-go="admin">Admin Portal</button></nav></div></header>
+<main><section id="v-register"></section><section id="v-admin" class="hide"></section></main>
+<div id="modal"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G=[
+{id:'fruits',n:'Fruits Game',p:10,i:'🍉',d:'Slice, match and combo your way through fast fruit rounds.',x:[['Format','Solo, 3 rounds'],['Duration','20 minutes'],['Prize pool','$300'],['Level','Beginner']]},
+{id:'card',n:'Cardboard Game',p:15,i:'🃏',d:'Strategic card battles built from a custom cardboard deck.',x:[['Format','1v1 bracket'],['Duration','45 minutes'],['Prize pool','$450'],['Level','Intermediate']]},
+{id:'puzzle',n:'Puzzles Game',p:12,i:'🧩',d:'Race the clock to solve logic and pattern puzzles.',x:[['Format','Solo timed'],['Duration','30 minutes'],['Prize pool','$360'],['Level','All levels']]},
+{id:'run',n:'Running Game',p:20,i:'🏃',d:'Endless obstacle sprint with live leaderboard scoring.',x:[['Format','Heats and final'],['Duration','60 minutes'],['Prize pool','$800'],['Level','Advanced']]}];
+const gm=id=>G.find(g=>g.id===id);
+function rc(a,r){return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="360" height="460"><rect width="360" height="460" fill="#f3f3f5"/><rect width="360" height="76" fill="#0a8f5c"/><text x="22" y="46" font-family="sans-serif" font-size="22" font-weight="700" fill="#fff">Transfer successful</text><text x="22" y="130" font-family="sans-serif" font-size="13" fill="#777">Amount sent</text><text x="22" y="170" font-family="sans-serif" font-size="38" font-weight="700" fill="#111">$${a}.00</text><text x="22" y="230" font-family="sans-serif" font-size="13" fill="#777">To</text><text x="22" y="252" font-family="sans-serif" font-size="16" fill="#111">Vanguard Arena Events</text><text x="22" y="300" font-family="sans-serif" font-size="13" fill="#777">Reference</text><text x="22" y="322" font-family="sans-serif" font-size="16" fill="#111">${r}</text><text x="22" y="440" font-family="sans-serif" font-size="11" fill="#999">Sample receipt image</text></svg>`)}
+let R=[['Ayesha','Khan','0300 1112233','0300 1112233','fruits','approved','TX8841'],['Hamza','Ali','0321 5558899','0321 5558899','run','pending','TX9027'],['Sara','Malik','0333 7771020','0333 7771020','puzzle','pending','TX9102'],['Bilal','Ahmed','0345 2223344','0345 9990011','card','rejected','TX7710'],['Zainab','Raza','0302 4445566','0302 4445566','card','approved','TX8120'],['Usman','Tariq','0311 8889900','0311 8889900','fruits','pending','TX9188']]
+.map((r,i)=>({id:'VA-'+(1001+i),f:r[0],l:r[1],ph:r[2],wa:r[3],g:r[4],s:r[5],img:rc(gm(r[4]).p,r[6]),dt:'Nov '+(24+i%5)+', 2026'}));
+let sel=null,shot=null,done=null,adm=false,q='',fs='all',fg='all';
+const ACC='0312 4567890';
+function showToast(t){const e=$('#toast');e.innerHTML='<div class="tos">'+esc(t)+'</div>';setTimeout(()=>e.innerHTML='',1800)}
+function reg(){const g=gm(sel);
+if(done){$('#v-register').innerHTML=`<div class="card ok-box"><div class="ck">✓</div><h1>You’re registered</h1><p class="sub" style="margin:0 auto 18px">Your payment is under review. We’ll confirm on WhatsApp at <b>${esc(done.wa)}</b> within 24 hours.</p><div class="pay" style="max-width:380px;margin:0 auto 18px;text-align:left"><div class="row"><span>Registration ID</span><b>${done.id}</b></div><div class="row"><span>Player</span><b>${esc(done.f+' '+done.l)}</b></div><div class="row"><span>Game</span><b>${gm(done.g).n}</b></div><div class="row"><span>Status</span><b style="color:var(--wa)">Pending review</b></div></div><button class="btn" data-a="again">Register another player</button></div>`;return}
+$('#v-register').innerHTML=`<h1>Join the arena</h1><p class="sub">Pick your game, enter your details and upload your payment proof. Approval takes under 24 hours.</p>
+<div class="grid"><div>
+<div class="card"><div class="step"><b>1</b><div><h2>Choose your game</h2><p>Tap a card to see full details</p></div></div>
+<div class="games">${G.map(x=>`<button class="g ${sel===x.id?'on':''}" data-g="${x.id}"><div class="t"><span>${x.i}</span><span class="pr">$${x.p}</span></div><h3>${x.n}</h3><p>${x.d}</p></button>`).join('')}</div>
+${g?`<div class="det"><h2>${g.i} ${g.n}</h2><span style="color:var(--mu)">${g.d}</span><dl>${g.x.map(a=>`<div><dt>${a[0]}</dt><dd>${a[1]}</dd></div>`).join('')}<div><dt>Registration fee</dt><dd style="color:#ff7d90;font-size:18px">$${g.p}.00</dd></div></dl></div>`:''}<div class="er" id="e-g"></div></div>
+<div class="card"><div class="step"><b>2</b><div><h2>Player details</h2><p>Use the name on your ID</p></div></div>
+<div class="f2"><div><label>First name</label><input type="text" id="f" autocomplete="given-name"><div class="er" id="e-f"></div></div><div><label>Last name</label><input type="text" id="l" autocomplete="family-name"><div class="er" id="e-l"></div></div>
+<div><label>Phone number</label><input type="tel" id="ph" autocomplete="tel"><div class="er" id="e-ph"></div></div><div><label>Active WhatsApp number</label><input type="tel" id="wa"><div class="er" id="e-wa"></div></div></div></div>
+<div class="card"><div class="step"><b>3</b><div><h2>Payment and screenshot</h2><p>Send the fee, then upload proof</p></div></div>
+<div class="pay"><div class="row"><span>Provider</span><b>Vanguard Pay Wallet</b></div><div class="row"><span>Account holder</span><b>Vanguard Arena Events</b></div><div class="row"><span>Account number</span><div class="acc">${ACC}<button class="btn s sm" data-a="copy">Copy</button></div></div></div>
+<ol><li>Send ${g?'<b>$'+g.p+'</b>':'the game fee'} to the account above.</li><li>Use your WhatsApp number as the payment note.</li><li>Take a screenshot of the confirmation.</li><li>Upload it below.</li></ol>
+<div class="drop" id="drop">${shot?`<img src="${shot.url}" alt="Payment screenshot"><p style="margin:8px 0 0">${esc(shot.name)} · tap to replace</p>`:'<div style="font-size:28px">⬆</div><b style="color:var(--tx)">Upload payment screenshot</b><p style="margin:4px 0 0;font-size:13px">Drag a file here or tap to browse. JPG, PNG or WEBP.</p>'}</div><input type="file" id="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="hide"><div class="er" id="e-s"></div></div></div>
+<aside class="sum card"><h2>Registration summary</h2><p class="sub" style="margin:0 0 12px;font-size:13px">${g?g.i+' '+g.n:'No game selected'}</p><div style="color:var(--mu);font-size:13px">Total due</div><div class="big-n">$${g?g.p:0}.00</div><div class="row" style="margin:12px 0"><span>Screenshot</span><b style="color:${shot?'var(--ok)':'var(--mu)'}">${shot?'Attached':'Missing'}</b></div><button class="btn big" data-a="submit">Submit registration</button><p style="font-size:12px;color:var(--mu);margin:10px 0 0">Your details are only used for event updates.</p></aside></div>`;
+$('#drop').onclick=()=>$('#file').click();const dr=$('#drop');
+dr.ondragover=e=>{e.preventDefault();dr.classList.add('dg')};dr.ondragleave=()=>dr.classList.remove('dg');dr.ondrop=e=>{e.preventDefault();dr.classList.remove('dg');pick(e.dataTransfer.files[0])};
+$('#file').onchange=e=>pick(e.target.files[0]);
+['f','l','ph','wa'].forEach(k=>{if(draft[k])$('#'+k).value=draft[k];$('#'+k).oninput=e=>draft[k]=e.target.value})}
+let draft={};
+function pick(f){if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)){$('#e-s').textContent='Use a JPG, PNG or WEBP image.';return}
+const r=new FileReader();r.onload=()=>{shot={url:r.result,name:f.name};reg()};r.onerror=()=>{$('#e-s').textContent='Could not read that file. Try another.'};r.readAsDataURL(f)}
+function submit(){let ok=true;const set=(k,m)=>{$('#e-'+k).textContent=m||'';if(m)ok=false};
+set('g',sel?'':'Select a game to continue.');set('f',draft.f?.trim()?'':'Enter your first name.');set('l',draft.l?.trim()?'':'Enter your last name.');
+const dg=s=>(s||'').replace(/\D/g,'').length;set('ph',dg(draft.ph)>=7?'':'Enter a valid phone number.');set('wa',dg(draft.wa)>=7?'':'Enter a valid WhatsApp number.');set('s',shot?'':'Upload your payment screenshot.');
+if(!ok){document.querySelector('.er:not(:empty)')?.scrollIntoView({behavior:'smooth',block:'center'});return}
+done={id:'VA-'+(1001+R.length),f:draft.f.trim(),l:draft.l.trim(),ph:draft.ph,wa:draft.wa,g:sel,s:'pending',img:shot.url,dt:'Dec 2, 2026'};R.unshift(done);draft={};sel=null;shot=null;window.scrollTo(0,0);reg()}
+function cnt(s){return R.filter(r=>r.s===s).length}
+function adminV(){const el=$('#v-admin');
+if(!adm){el.innerHTML=`<div class="card login"><h1 style="font-size:34px">Admin sign in</h1><p class="sub" style="font-size:14px">Authorized staff only.</p><label>Email</label><input type="email" id="ae" value="" autocomplete="username"><div style="height:12px"></div><label>Password</label><input type="password" id="ap" autocomplete="current-password"><div class="er" id="e-a"></div><div style="height:12px"></div><button class="btn big" data-a="login">Sign in</button><div class="hint">Demo access: admin@vanguardarena.com / admin123</div></div>`;return}
+const L=R.filter(r=>(fs==='all'||r.s===fs)&&(fg==='all'||r.g===fg)&&(r.f+' '+r.l+' '+r.ph+' '+r.id).toLowerCase().includes(q.toLowerCase()));
+const col={approved:'var(--ok)',pending:'var(--wa)',rejected:'var(--bd)'};
+el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px"><div><h1 style="font-size:36px;margin:0">Dashboard</h1><span class="sub" style="margin:0">Review registrations and payments</span></div><button class="btn s" data-a="logout">Sign out</button></div>
+<div class="st"><div class="stat"><small>Total registered</small><b>${R.length}</b></div><div class="stat" style="--c:var(--ok)"><small>Approved</small><b>${cnt('approved')}</b></div><div class="stat" style="--c:var(--wa)"><small>Pending</small><b>${cnt('pending')}</b></div><div class="stat" style="--c:var(--bd)"><small>Rejected</small><b>${cnt('rejected')}</b></div></div>
+<div class="tb"><input type="text" id="q" placeholder="Search name, phone or ID" value="${esc(q)}"><select id="fs"><option value="all">All statuses</option>${['pending','approved','rejected'].map(s=>`<option value="${s}" ${fs===s?'selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select><select id="fg"><option value="all">All games</option>${G.map(g=>`<option value="${g.id}" ${fg===g.id?'selected':''}>${g.n}</option>`).join('')}</select></div>
+<div class="card" style="padding:0;overflow:hidden"><div class="tr h"><span>Player</span><span>Phone</span><span>Game</span><span>Fee</span><span>Status</span><span>Actions</span></div>
+${L.length?L.map(r=>`<div class="tr"><div><b>${esc(r.f+' '+r.l)}</b><small>${r.id} · ${r.dt}</small></div><div>${esc(r.ph)}<small>WA ${esc(r.wa)}</small></div><div>${gm(r.g).i} ${gm(r.g).n}</div><b>$${gm(r.g).p}</b><div><span class="bg" style="--c:${col[r.s]}">${r.s}</span></div><div class="acts"><button class="btn s sm" data-v="${r.id}">View</button>${r.s==='pending'?`<button class="btn ok sm" data-ap="${r.id}">✓</button><button class="btn bd sm" data-rj="${r.id}">✕</button>`:''}</div></div>`).join(''):'<div style="padding:30px;text-align:center;color:var(--mu)">No registrations match these filters. Clear the search to see all players.</div>'}</div>`;
+$('#q').oninput=e=>{q=e.target.value;adminV();const i=$('#q');i.focus();i.setSelectionRange(q.length,q.length)};$('#fs').onchange=e=>{fs=e.target.value;adminV()};$('#fg').onchange=e=>{fg=e.target.value;adminV()}}
+function setS(id,s){const r=R.find(x=>x.id===id);if(r){r.s=s;showToast(r.f+' '+s)}$('#modal').innerHTML='';adminV()}
+function view(id){const r=R.find(x=>x.id===id),g=gm(r.g),c={approved:'var(--ok)',pending:'var(--wa)',rejected:'var(--bd)'}[r.s];
+$('#modal').innerHTML=`<div class="md" data-a="close"><div><img src="${r.img}" alt="Payment screenshot"><div style="display:flex;justify-content:space-between;align-items:center"><h2>${esc(r.f+' '+r.l)}</h2><span class="bg" style="--c:${c}">${r.s}</span></div><div class="pay" style="margin-top:10px"><div class="row"><span>Registration ID</span><b>${r.id}</b></div><div class="row"><span>Phone</span><b>${esc(r.ph)}</b></div><div class="row"><span>WhatsApp</span><b>${esc(r.wa)}</b></div><div class="row"><span>Game</span><b>${g.n}</b></div><div class="row"><span>Payment</span><b>$${g.p}.00 to ${ACC}</b></div></div><div class="acts"><button class="btn s" data-a="close">Close</button>${r.s!=='approved'?`<button class="btn ok" data-ap="${r.id}">Approve</button>`:''}${r.s!=='rejected'?`<button class="btn bd" data-rj="${r.id}">Reject</button>`:''}</div></div></div>`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-g],[data-a],[data-go],[data-v],[data-ap],[data-rj]');if(!t)return;const d=t.dataset;
+if(d.a==='close'&&e.target.closest('.md>div')&&t.classList.contains('md')&&e.target!==t)return;
+if(d.go){location.hash=d.go;return}if(d.g){sel=d.g;reg();return}if(d.v)return view(d.v);if(d.ap)return setS(d.ap,'approved');if(d.rj)return setS(d.rj,'rejected');
+switch(d.a){case'copy':try{navigator.clipboard.writeText(ACC.replace(/\s/g,'')).then(()=>showToast('Account number copied'),()=>showToast('Copy failed. Select the number manually.'))}catch(x){showToast('Copy failed. Select the number manually.')}break;
+case'submit':submit();break;case'again':done=null;reg();break;case'close':$('#modal').innerHTML='';break;case'logout':adm=false;adminV();break;
+case'login':if($('#ae').value.trim().toLowerCase()==='admin@vanguardarena.com'&&$('#ap').value==='admin123'){adm=true;adminV()}else $('#e-a').textContent='Email or password is incorrect.';break}});
+function route(){const v=location.hash==='#admin'?'admin':'register';$('#v-register').classList.toggle('hide',v!=='register');$('#v-admin').classList.toggle('hide',v!=='admin');
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));v==='admin'?adminV():reg()}
+addEventListener('hashchange',route);route();
+</script></body></html>
